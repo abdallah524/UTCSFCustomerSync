@@ -456,7 +456,7 @@ public class UTCSFCustomerPushService
 
         str phoneIsMobileStr = (primaryPhone.RecId != 0 && primaryPhone.IsMobilePhone == NoYes::Yes) ? 'Yes' : 'No';
 
-        str sourceChannel       = _queueRecord.SourceChannel ? _queueRecord.SourceChannel : 'D365FO';
+        str sourceChannel       = this.normalizeSourceChannel(_queueRecord.SourceChannel);
         str operatingUnitNumber = _queueRecord.OperatingUnitNumber ? _queueRecord.OperatingUnitNumber : '';
         str terminal            = _queueRecord.Terminal ? _queueRecord.Terminal : '';
 
@@ -522,6 +522,37 @@ public class UTCSFCustomerPushService
         customerObj.Add('AliasCustomerAccounts',       aliasAccountsArray);
 
         return customerObj;
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>normalizeSourceChannel</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Ensures <c>SourceChannel</c> only sends Salesforce-accepted values (<c>POS</c>, <c>ECOM</c>,
+    /// <c>SERVICE</c>, <c>CALLCENTER</c>, <c>MIGRATION</c>, or <c>""</c>). Converts legacy <c>E-Comm</c>
+    /// to <c>ECOM</c> and strips legacy <c>D365FO</c> to <c>""</c> so Salesforce never misclassifies
+    /// an online or back-office customer as <c>POS</c>.
+    /// </summary>
+    private str normalizeSourceChannel(str _rawChannel)
+    {
+        str upper = strUpr(strLRTrim(_rawChannel));
+
+        if (upper == 'E-COMM' || upper == 'ECOM')
+        {
+            return 'ECOM';
+        }
+
+        if (upper == 'POS'
+            || upper == 'SERVICE'
+            || upper == 'CALLCENTER'
+            || upper == 'MIGRATION')
+        {
+            return upper;
+        }
+
+        return '';
     }
 
 ]]></Source>

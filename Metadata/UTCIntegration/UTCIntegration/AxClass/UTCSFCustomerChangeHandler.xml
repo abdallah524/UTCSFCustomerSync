@@ -181,7 +181,8 @@ public class UTCSFCustomerChangeHandler
     /// <summary>
     /// Resolves the originating channel (<c>SourceChannel</c>), <c>OperatingUnitNumber</c>, and <c>Terminal</c>
     /// for a <c>CustTable</c> record without executing heavy <c>RetailTransactionTable</c> scans on the write path.
-    /// Preserves prior recorded channel metadata when a customer later changes group (e.g. to Staff or Coops).
+    /// Salesforce accepts <c>POS</c>, <c>ECOM</c>, <c>SERVICE</c>, <c>CALLCENTER</c>, <c>MIGRATION</c>, or blank <c>""</c>
+    /// (any other value is coerced to <c>POS</c> with a warning).
     /// </summary>
     /// <param name = "_custTable">The customer record to inspect.</param>
     /// <returns>Container of <c>[UTCSFSourceChannel, OMOperatingUnitNumber, RetailTerminalId]</c>.</returns>
@@ -191,7 +192,7 @@ public class UTCSFCustomerChangeHandler
         OMOperatingUnitNumber operatingUnitNumber = '';
         RetailTerminalId      terminal            = '';
 
-        // Preserve earliest known channel/store/terminal if this customer was previously queued
+        // Preserve earliest valid channel/store/terminal if this customer was previously queued
         if (_custTable.AccountNum)
         {
             UTCSFCustomerPushQueue priorQueue;
@@ -203,9 +204,22 @@ public class UTCSFCustomerChangeHandler
 
             if (priorQueue.SourceChannel)
             {
-                sourceChannel       = priorQueue.SourceChannel;
-                operatingUnitNumber = priorQueue.OperatingUnitNumber;
-                terminal            = priorQueue.Terminal;
+                str normalizedPrior = strUpr(strLRTrim(priorQueue.SourceChannel));
+                if (normalizedPrior == 'E-COMM')
+                {
+                    normalizedPrior = 'ECOM';
+                }
+
+                if (normalizedPrior == 'POS'
+                    || normalizedPrior == 'ECOM'
+                    || normalizedPrior == 'SERVICE'
+                    || normalizedPrior == 'CALLCENTER'
+                    || normalizedPrior == 'MIGRATION')
+                {
+                    sourceChannel       = normalizedPrior;
+                    operatingUnitNumber = priorQueue.OperatingUnitNumber;
+                    terminal            = priorQueue.Terminal;
+                }
             }
         }
 
@@ -213,7 +227,7 @@ public class UTCSFCustomerChangeHandler
         {
             if (_custTable.CustGroup == 'B2C E-Comm')
             {
-                sourceChannel = 'E-Comm';
+                sourceChannel = 'ECOM';
             }
             else if (_custTable.CustGroup == 'Retail')
             {
@@ -225,7 +239,8 @@ public class UTCSFCustomerChangeHandler
             }
             else
             {
-                sourceChannel = 'D365FO';
+                // Leave blank so Salesforce derives channel from CustomerGroupId without warning
+                sourceChannel = '';
             }
         }
 

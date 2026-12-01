@@ -2,7 +2,7 @@
 <AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
 	i:type="AxEdtString">
 	<Name>UTCSFSourceChannel</Name>
-	<HelpText>Originating channel where the customer change occurred (e.g., POS, D365FO, E-Comm).</HelpText>
+	<HelpText>Originating channel sent to Salesforce (accepted values: POS, ECOM, SERVICE, CALLCENTER, MIGRATION, or blank).</HelpText>
 	<Label>Source Channel</Label>
 	<ArrayElements />
 	<Relations />

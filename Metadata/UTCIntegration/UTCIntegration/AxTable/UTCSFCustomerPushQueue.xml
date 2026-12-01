@@ -19,11 +19,6 @@ public class UTCSFCustomerPushQueue extends common
         this.RetryCount           = 0;
         this.AllowOutOfScopeGroup = NoYes::No;
         this.IsPermanentFailure   = NoYes::No;
-
-        if (!this.SourceChannel)
-        {
-            this.SourceChannel = 'D365FO';
-        }
     }
 
 ]]></Source>
@@ -86,13 +81,13 @@ public class UTCSFCustomerPushQueue extends common
     /// is performed safely during asynchronous batch processing.
     /// </summary>
     /// <param name = "_custAccount">The customer account in company 'utc'.</param>
-    /// <param name = "_sourceChannel">Source channel (e.g., 'POS', 'D365FO', 'E-Comm').</param>
+    /// <param name = "_sourceChannel">Source channel ('POS', 'ECOM', 'SERVICE', 'CALLCENTER', 'MIGRATION', or blank).</param>
     /// <param name = "_operatingUnitNumber">Store/Operating unit number if applicable.</param>
     /// <param name = "_terminal">Retail POS terminal ID if applicable.</param>
     /// <returns>The inserted <c>UTCSFCustomerPushQueue</c> record.</returns>
     public static UTCSFCustomerPushQueue enqueue(
         CustAccount           _custAccount,
-        UTCSFSourceChannel    _sourceChannel        = 'D365FO',
+        UTCSFSourceChannel    _sourceChannel        = '',
         OMOperatingUnitNumber _operatingUnitNumber  = '',
         RetailTerminalId      _terminal             = '',
         boolean               _allowOutOfScopeGroup = false)
@@ -109,7 +104,7 @@ public class UTCSFCustomerPushQueue extends common
         queueRecord.clear();
         queueRecord.initValue();
         queueRecord.CustAccount          = _custAccount;
-        queueRecord.SourceChannel        = _sourceChannel ? _sourceChannel : 'D365FO';
+        queueRecord.SourceChannel        = _sourceChannel;
         queueRecord.OperatingUnitNumber  = _operatingUnitNumber;
         queueRecord.Terminal             = _terminal;
         queueRecord.AllowOutOfScopeGroup = _allowOutOfScopeGroup ? NoYes::Yes : NoYes::No;
