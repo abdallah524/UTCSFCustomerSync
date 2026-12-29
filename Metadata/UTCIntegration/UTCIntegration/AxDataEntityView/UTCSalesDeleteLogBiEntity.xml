@@ -150,7 +150,7 @@ public class Metadata extends QueryRun
 		<DataSources>
 			<AxQuerySimpleRootDataSource>
 				<Name>UTCSalesDeleteLog</Name>
-				<DynamicFields>No</DynamicFields>
+				<DynamicFields>Yes</DynamicFields>
 				<Table>UTCSalesDeleteLog</Table>
 				<DataSources />
 				<DerivedDataSources />
