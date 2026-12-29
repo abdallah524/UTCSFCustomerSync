@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxEdt xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns=""
+	i:type="AxEdtString">
+	<Name>UTCSalesDeleteRecordType</Name>
+	<HelpText>Identifies whether a sales delete log row represents a whole sales order (SalesTable) or a single sales order line (SalesLine).</HelpText>
+	<Label>Deleted record type</Label>
+	<ArrayElements />
+	<Relations />
+	<TableReferences />
+	<StringSize>30</StringSize>
+</AxEdt>

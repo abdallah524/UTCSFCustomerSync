@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxSecurityDuty xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>UTCDataCloudSalesDeleteLogRead</Name>
+	<Description>Allows the Data Cloud integration (Microsoft Entra application user) to read deleted sales orders and lines. Add this duty to the same role that grants SalesLineBiEntities.</Description>
+	<Label>Read sales delete log for Data Cloud</Label>
+	<Privileges>
+		<AxSecurityPrivilegeReference>
+			<Name>UTCSalesDeleteLogBiEntityView</Name>
+		</AxSecurityPrivilegeReference>
+	</Privileges>
+</AxSecurityDuty>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>UTCSalesDeleteLogEventHandler</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Writes <c>UTCSalesDeleteLog</c> rows when sales orders or sales order lines are deleted,
+/// so Data Cloud can mark them as Deleted in Salesforce.
+/// </summary>
+/// <remarks>
+/// <c>DataEventType::Deleted</c> fires only after a successful delete and runs inside the caller's
+/// transaction, so the log row is committed or rolled back together with the delete.
+/// Behaviour:
+///  - Delete one line            -> 1 SalesLine row.
+///  - Delete an order with N lines -> 1 SalesTable row + N SalesLine rows (same SalesId), because the
+///    standard <c>SalesTable.delete()</c> deletes each line through <c>SalesLine.delete()</c>.
+/// The header handler deliberately does NOT log the lines itself, otherwise lines would be logged twice.
+/// UTC confirmed (29 Dec 2026) that sales orders are never deleted with doDelete(), skipDataMethods()
+/// or skipEvents(), which would bypass these handlers.
+/// </remarks>
+public static class UTCSalesDeleteLogEventHandler
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>SalesTable_onDeleted</Name>
+				<Source><![CDATA[
+    [DataEventHandler(tableStr(SalesTable), DataEventType::Deleted)]
+    public static void SalesTable_onDeleted(Common _sender, DataEventArgs _e)
+    {
+        SalesTable salesTable = _sender as SalesTable;
+
+        if (salesTable)
+        {
+            UTCSalesDeleteLog::logSalesTable(salesTable);
+        }
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>SalesLine_onDeleted</Name>
+				<Source><![CDATA[
+    [DataEventHandler(tableStr(SalesLine), DataEventType::Deleted)]
+    public static void SalesLine_onDeleted(Common _sender, DataEventArgs _e)
+    {
+        SalesLine salesLine = _sender as SalesLine;
+
+        if (salesLine)
+        {
+            UTCSalesDeleteLog::logSalesLine(salesLine);
+        }
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

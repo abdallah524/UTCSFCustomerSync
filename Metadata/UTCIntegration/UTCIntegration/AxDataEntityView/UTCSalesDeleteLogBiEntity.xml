@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxDataEntityView xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>UTCSalesDeleteLogBiEntity</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Public, read-only OData entity over <c>UTCSalesDeleteLog</c>, consumed hourly by Data Cloud
+/// (filter on <c>SysModifiedDateTime</c>, <c>cross-company=true</c>).
+/// Key: LogId + dataAreaId.
+/// </summary>
+public class UTCSalesDeleteLogBiEntity extends common
+{
+}
+]]></Declaration>
+		<Methods />
+	</SourceCode>
+	<DeveloperDocumentation>Read-only OData entity exposing deleted sales orders and sales order lines to Data Cloud.</DeveloperDocumentation>
+	<Label>Sales delete log</Label>
+	<Tags>BI</Tags>
+	<DataManagementEnabled>No</DataManagementEnabled>
+	<EntityCategory>Transaction</EntityCategory>
+	<IsPublic>Yes</IsPublic>
+	<IsReadOnly>Yes</IsReadOnly>
+	<PrimaryCompanyContext>DataAreaId</PrimaryCompanyContext>
+	<PrimaryKey>EntityKey</PrimaryKey>
+	<PublicCollectionName>UTCSalesDeleteLogBiEntities</PublicCollectionName>
+	<PublicEntityName>UTCSalesDeleteLogBiEntity</PublicEntityName>
+	<DeleteActions />
+	<FieldGroups>
+		<AxTableFieldGroup>
+			<Name>AutoReport</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoLookup</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoIdentification</Name>
+			<AutoPopulate>Yes</AutoPopulate>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoSummary</Name>
+			<Fields />
+		</AxTableFieldGroup>
+		<AxTableFieldGroup>
+			<Name>AutoBrowse</Name>
+			<Fields />
+		</AxTableFieldGroup>
+	</FieldGroups>
+	<Fields>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>LogId</Name>
+			<AllowEdit>No</AllowEdit>
+			<HelpText>RecId of the sales delete log row.</HelpText>
+			<Label>Log ID</Label>
+			<Mandatory>No</Mandatory>
+			<DataField>RecId</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>RecordType</Name>
+			<DataField>RecordType</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>SalesId</Name>
+			<DataField>SalesId</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>InventTransId</Name>
+			<DataField>InventTransId</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>ItemId</Name>
+			<DataField>ItemId</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>CustAccount</Name>
+			<DataField>CustAccount</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>SalesStatus</Name>
+			<DataField>SalesStatus</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>DeletedDateTime</Name>
+			<DataField>DeletedDateTime</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>DeletedBy</Name>
+			<DataField>DeletedBy</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+		<AxDataEntityViewField xmlns=""
+			i:type="AxDataEntityViewMappedField">
+			<Name>SysModifiedDateTime</Name>
+			<AllowEdit>No</AllowEdit>
+			<HelpText>ModifiedDateTime of the log row. Used by Data Cloud as the incremental watermark.</HelpText>
+			<Label>Modified date and time</Label>
+			<DataField>ModifiedDateTime</DataField>
+			<DataSource>UTCSalesDeleteLog</DataSource>
+		</AxDataEntityViewField>
+	</Fields>
+	<Keys>
+		<AxDataEntityViewKey>
+			<Name>EntityKey</Name>
+			<Fields>
+				<AxDataEntityViewKeyField>
+					<DataField>LogId</DataField>
+				</AxDataEntityViewKeyField>
+			</Fields>
+		</AxDataEntityViewKey>
+	</Keys>
+	<Mappings />
+	<Ranges />
+	<Relations />
+	<StateMachines />
+	<ViewMetadata>
+		<Name>Metadata</Name>
+		<SourceCode>
+			<Methods>
+				<Method>
+					<Name>classDeclaration</Name>
+					<Source><![CDATA[
+[Query]
+public class Metadata extends QueryRun
+{
+}
+]]></Source>
+				</Method>
+			</Methods>
+		</SourceCode>
+		<DataSources>
+			<AxQuerySimpleRootDataSource>
+				<Name>UTCSalesDeleteLog</Name>
+				<DynamicFields>No</DynamicFields>
+				<Table>UTCSalesDeleteLog</Table>
+				<DataSources />
+				<DerivedDataSources />
+				<Fields />
+				<Ranges />
+				<GroupBy />
+				<Having />
+				<OrderBy />
+			</AxQuerySimpleRootDataSource>
+		</DataSources>
+	</ViewMetadata>
+</AxDataEntityView>
