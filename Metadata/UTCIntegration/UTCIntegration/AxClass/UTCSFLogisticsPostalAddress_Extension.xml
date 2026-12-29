@@ -42,7 +42,7 @@ public final class UTCSFLogisticsPostalAddress_Extension
 
         next insert();
 
-        if (hasAddressFields && this.Location && UTCSFLogisticsPostalAddress_Extension::isPrimaryPartyLocation(this.Location))
+        if (hasAddressFields && this.Location && LogisticsPostalAddress::isPrimaryPartyLocation(this.Location))
         {
             UTCSFCustomerChangeHandler::tryEnqueueByLocationRecId(this.Location);
         }
@@ -62,7 +62,7 @@ public final class UTCSFLogisticsPostalAddress_Extension
 
         next update();
 
-        if (hasAddressChange && this.Location && UTCSFLogisticsPostalAddress_Extension::isPrimaryPartyLocation(this.Location))
+        if (hasAddressChange && this.Location && LogisticsPostalAddress::isPrimaryPartyLocation(this.Location))
         {
             UTCSFCustomerChangeHandler::tryEnqueueByLocationRecId(this.Location);
         }
@@ -76,7 +76,7 @@ public final class UTCSFLogisticsPostalAddress_Extension
     public void delete()
     {
         LogisticsLocationRecId locationRecId = this.Location;
-        boolean wasPrimary = UTCSFLogisticsPostalAddress_Extension::isPrimaryPartyLocation(locationRecId);
+        boolean wasPrimary = LogisticsPostalAddress::isPrimaryPartyLocation(locationRecId);
 
         next delete();
 

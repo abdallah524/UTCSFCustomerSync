@@ -1393,10 +1393,10 @@ public class UTCSFCustomerPushService
         if (_token.Type == JTokenType::Array)
         {
             JArray tokenArray = _token as JArray;
-            int    count      = tokenArray != null ? tokenArray.Count : 0;
+            int    tokenCount = tokenArray != null ? tokenArray.Count : 0;
             str    joined     = '';
 
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < tokenCount; i++)
             {
                 JToken elem = tokenArray.get_Item(i);
                 if (elem != null && elem.Type != JTokenType::Null)
